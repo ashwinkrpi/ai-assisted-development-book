@@ -64,7 +64,7 @@ SEARCH_PAGE = "/glossary/"
 JS_TYPES = {"", "module", "text/javascript", "application/javascript"}
 
 # Pages that are not part of the MkDocs site, so they have no anchors to keep.
-NOT_FROM_MKDOCS = {"404.md"}
+NOT_FROM_MKDOCS = set()
 
 # <link rel> values that name a URL without loading it.
 NON_LOADING_RELS = {"canonical", "alternate", "author", "license", "help", "me", "sitemap", "next", "prev", "search"}
