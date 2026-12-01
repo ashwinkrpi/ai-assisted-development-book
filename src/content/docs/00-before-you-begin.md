@@ -19,14 +19,14 @@ By the end of this chapter, you will be able to:
 
 ## 0.1 Who This Book Is For
 
-This book is for developers who have written some code but are new to using AI tools in their work. You don't need any background in machine learning.
+This book is for developers who have built multi-file projects and are new to using AI tools deliberately in their work. You don't need any background in machine learning.
 
-You will get the most from it if you already know:
+Chapters 0–3 require only reading short snippets; Chapters 4–6 assume you are comfortable working inside a Python package with tests and a virtual environment. You will get the most from the book if you already know:
 
 | Skill | Enough to… | If you're new to it |
 |---|---|---|
-| Basic Python | Read and write small functions, run a script, install a package with `pip` | [The official Python tutorial](https://docs.python.org/3/tutorial/) |
-| Git | Clone a repository, commit, and push | [*Pro Git*, chapters 1–3](https://git-scm.com/book/en/v2) and [GitHub's Hello World guide](https://docs.github.com/en/get-started/using-github/hello-world) |
+| Python | Write modules, use a virtual environment (`venv`), install packages with `pip`, and run `pytest` | [The official Python tutorial](https://docs.python.org/3/tutorial/) and [Virtual Environments and Packages](https://docs.python.org/3/tutorial/venv.html) |
+| Git | Clone a repository, commit, branch, and push | [*Pro Git*, chapters 1–3](https://git-scm.com/book/en/v2) and [GitHub's Hello World guide](https://docs.github.com/en/get-started/using-github/hello-world) |
 | The command line | Move between folders, run commands, read their output | [MDN's command line crash course](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Command_line) and [The Missing Semester](https://missing.csail.mit.edu/) |
 
 If a term in this book is new to you, check the [Glossary](/glossary/). Terms are linked to it the first time they appear in each chapter.
@@ -57,7 +57,7 @@ None of these kinds is "the best." Many developers use all three: chat to think 
 
 To work through this book you need access to at least one AI tool. A chat assistant is enough for most labs; Chapters 4 to 6 are easier with a tool that works inside your editor or repository.
 
-**Accounts and cost.** Most tools need an account. Many have a free tier with usage limits, which is enough to get started. Paid individual plans for popular tools cost roughly US$10–20 per month as of late 2026; for example, GitHub Copilot Pro is $10 per month, and Claude Pro and Cursor's individual plan are $20 per month. Higher tiers with more usage cost more. Prices and limits change often, so check the tool's pricing page before you sign up.
+**Accounts and cost.** Most tools need an account. Many have a free tier with usage limits, which is enough to get started. Paid individual plans for popular tools (such as GitHub Copilot, Claude, ChatGPT, and Cursor) typically cost roughly US$10–20 per month as of late 2026, with higher tiers for heavier usage. Prices and limits change often, so check the tool's pricing page before you sign up.
 
 **Running models locally.** You can also run an open model on your own computer with a tool such as [Ollama](https://ollama.com/download). This costs nothing beyond your hardware, and your code never leaves your machine. The trade-off is that local models are usually smaller and less capable than the largest cloud models, and they run slowly without a capable GPU. Chapter 5, Section 5.6 sets up a local model on a Raspberry Pi 5.
 
@@ -169,6 +169,17 @@ AI coding tools come in three main kinds: chat assistants, inline autocomplete, 
 3. What are the trade-offs of running a model locally instead of using a cloud tool?
 4. Name three privacy questions to answer before using an AI tool on work code.
 5. Rewrite this prompt using the five prompting habits: "Fix my login function."
+
+<details>
+<summary>Reference answers</summary>
+
+1. Chat assistants (only what you paste in), inline autocomplete (the open file and nearby context), and agentic tools (files in your repository plus command output).
+2. An agent can edit multiple files and run commands on its own, so it can introduce wider, harder-to-spot changes before you see them; you must inspect the diff and run tests yourself.
+3. Local models cost nothing per call and keep code on your machine, but they are usually smaller, less capable on complex tasks, and slower without a capable GPU.
+4. Whether the provider trains on your prompts/code, how long data is retained, which local files (such as `.env`) the tool can read, and what your employer's policy permits.
+5. State the language/framework, paste the function and the exact failing input or error (context), specify the expected behavior (goal), list what must stay compatible such as return types or API contracts (constraints), and ask the AI to state its assumptions before editing.
+
+</details>
 
 ---
 

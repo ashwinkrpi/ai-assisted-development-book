@@ -21,7 +21,7 @@ By the end of this chapter, you will be able to:
 
 Modern AI assistants appear to "understand" programming languages, system architecture and human intent, but not in the sense that a compiler understands syntax. An LLM is a statistical model of language, and everything it produces, including code, is generated one token at a time based on probability, not by executing logic or checking facts against a source of truth.
 
-Many current models are marketed as "reasoning" or "thinking" models. They work through a problem in text before giving a final answer, which often improves results on multi-step problems such as debugging. But those steps come from the same token-by-token mechanism and can contain mistakes; well-written reasoning doesn't guarantee a correct conclusion. Treat a reasoning model's output as a better draft, not a verified one.
+Many current models are marketed as "[reasoning](/glossary/#reasoning-model)" or "thinking" models. They work through a problem in text before giving a final answer, which often improves results on multi-step problems such as debugging. But those steps come from the same token-by-token mechanism and can contain mistakes; well-written reasoning doesn't guarantee a correct conclusion. Treat a reasoning model's output as a better draft, not a verified one.
 
 This explains why a model can write a syntactically perfect function that calls a method which doesn't exist, why the same question can get two different answers, and why the fix for many "the AI got this wrong" situations is better context or a verification step, not a better model. Understanding the mechanism lets you use AI with calibrated confidence instead of blind trust or reflexive distrust.
 
@@ -88,7 +88,7 @@ The model isn't searching the internet or reading your repository unless a tool 
 | Inference | Generate a response to your prompt | You, every time you send a message |
 | Tool use | Access external knowledge or take actions (search, run code, call APIs) | You, by enabling and invoking tools |
 
-Most engineers only ever interact with the last two rows. That reframes a lot of "prompting technique" advice: you aren't teaching the model anything permanent when you talk to it. Nothing you type during inference changes the model's weights, the numbers it learned during training. Every new conversation starts from the same trained model, which is why the context you provide in *this* session carries so much weight.
+Most engineers only ever interact with the last two rows. That reframes a lot of "prompting technique" advice: you aren't teaching the model anything permanent when you talk to it. Nothing you type during inference changes the model's [weights](/glossary/#weights), the numbers it learned during training. Every new conversation starts from the same trained model, which is why the context you provide in *this* session carries so much weight.
 
 ---
 
@@ -270,7 +270,7 @@ Compare the character count to the token count. This ratio is roughly what you b
 
 **Step 2 — Trigger a hallucination.** Pick a library you know well and ask an AI assistant how to use a method or flag that sounds plausible but doesn't exist, such as a made-up flag on a CLI tool you use often. Note how confidently it answers, then check the documentation or `--help` output.
 
-**Step 3 — Test the context window limit.** With Ollama running locally (Chapter 5), start a conversation and state a constraint early, such as "always use snake_case for variable names." Paste a large amount of unrelated code or text, then ask for something that depends on the constraint. Does the model still apply it? Relate what you see to Section 3.4. If you haven't set up Ollama yet, come back to this step after Chapter 5, Section 5.6.
+**Step 3 — Test context loss and position bias.** In any AI chat assistant (or with Ollama running locally in Chapter 5, Section 5.6), start a fresh conversation and state a strict formatting rule early—such as "always use `snake_case` for variable names and return JSON only." Paste a long stretch of unrelated code or prose—or run a multi-turn discussion—and then ask for code that depends on that early rule. Does the model still follow it? Notice whether it loses the constraint once the context grows or the rule sits in the middle of the conversation, and relate what you observe to Section 3.4.
 
 Record your findings for all three steps. They're the start of your own sense of when to trust AI output and when to slow down and verify.
 
@@ -289,6 +289,17 @@ Large Language Models are probabilistic systems that generate text one token at 
 3. Why do hallucinations occur, and why can't they simply be "fixed" with a better model?
 4. What is a context window, and what practical problem does exceeding it cause?
 5. List five practices from this chapter that measurably improve the quality of AI-generated software, and explain why each one works.
+
+<details>
+<summary>Reference answers</summary>
+
+1. An LLM is a neural network trained on large corpora of text and code; at inference time it computes a probability distribution over the next token given the context window and samples from it one token at a time.
+2. Training (and fine-tuning) updates the model's weights; inference only reads those fixed weights to generate output. Because the model doesn't learn permanently from your chat, every session starts fresh and depends on the context you supply.
+3. Hallucinations happen because the model generates statistically likely continuations rather than looking up verified facts; when context is thin or facts are rare, fluent and false can coincide without any internal error signal.
+4. A context window is the maximum number of tokens a model can consider at once (instructions, history, files, tool output, reply). Exceeding it causes truncation, lossy summarization, or an error—and even within the limit, middle context receives less reliable attention.
+5. Give clear context/constraints, ask for assumptions before code, request small incremental changes, read every line carefully rather than trusting fluency, run automated tests, and review security/APIs against docs.
+
+</details>
 
 ---
 

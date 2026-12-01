@@ -19,11 +19,9 @@ By the end of this chapter, you will be able to:
 
 ## 2.1 A New Kind of Productivity Revolution
 
-Compilers absorbed the complexity of machine code so engineers could think in logic instead of registers. IDEs sped up writing and running code. Version control made distributed collaboration possible. Agile methods shortened feedback loops. Cloud computing removed the barrier of physical infrastructure, and DevOps joined the people who built software with the people who ran it. Each freed engineers from repetitive work.
+Every generation of developer tools discussed in Chapter 1, Section 1.2 automated *mechanical* work — translating code, managing files, running deployments. Generative AI reaches further because it assists with *cognitive* work: reading unfamiliar code, comparing design options, drafting documentation, and proposing implementations.
 
-Generative AI continues that pattern, but reaches further. Earlier tools automated *mechanical* tasks — compiling, deploying, merging. AI assists with tasks closer to *cognitive* work: reasoning about a problem, comprehending unfamiliar code, drafting documentation and proposing implementations. That's a different kind of leverage.
-
-The goal is not fewer engineers. It's engineers who turn a given amount of time into more delivered value. Whether that happens depends on the engineering discipline around the work, and, as Section 2.7 shows, the evidence so far is mixed.
+That makes AI a different kind of leverage. The goal is not fewer engineers; it is engineers who turn the same time into more delivered value. Whether that happens depends on the engineering discipline around the work, and, as Section 2.7 shows, the evidence so far is mixed.
 
 ---
 
@@ -54,7 +52,7 @@ AI's contribution is not uniform. It helps most on tasks that are:
 - **Exploratory** — generating multiple candidate approaches to compare
 - **Pattern-based** — recognizable structures the model has seen many times before
 
-In practice, that means summarizing unfamiliar codebases, generating boilerplate, explaining unfamiliar APIs, producing a first pass of unit tests, drafting documentation, supporting pull request reviews and surfacing refactoring opportunities.
+In practice, those traits map directly to the strengths listed in [Chapter 1, Section 1.6](/01-foundations/01-introduction/#16-strengths-and-limitations) — summarizing codebases, generating boilerplate, drafting initial tests and docs, and surfacing refactorings.
 
 Work that depends on business judgment, ethical trade-offs, stakeholder negotiation or deep domain expertise specific to your organization still relies mainly on human engineers. AI can produce plausible output for these situations, but that output can't be verified against context the model was never given. Knowing which kind of task you're facing, before you reach for AI, is a judgment call this book keeps asking you to make.
 
@@ -184,6 +182,18 @@ The evidence on productivity is mixed: some studies find large speedups on small
 4. List five organizational drivers behind AI adoption, and the business outcome each one targets.
 5. Using the legacy modernization case study, describe which parts of the engineering effort AI reduced, and which parts it left unchanged.
 6. Why might a developer believe AI made them faster even when it didn't? What would you measure to find out?
+
+<details>
+<summary>Reference answers</summary>
+
+1. Earlier tools automated mechanical steps (compiling, version control, deployment); AI assists with cognitive tasks such as reading unfamiliar code, drafting docs, and proposing implementations.
+2. Repetitive, information-intensive, documentation-heavy, exploratory, and pattern-based tasks, because models generalize well from common patterns and synthesize large inputs quickly.
+3. Faster code generation amplifies whatever requirements and architecture you feed into it; vague specs produce wrong software faster unless human review, architecture, and testing constrain it.
+4. Faster feature delivery (time-to-market), improved documentation (lower maintenance cost), better onboarding (faster ramp-up), automated test generation (fewer regressions), faster code comprehension (easier legacy modernization), or broader knowledge sharing (less single-expert risk).
+5. AI shrinks the initial discovery phase (summarizing modules, tracing dependencies, drafting docs), while judgment, validation against production rules, and risk assessment remain human work.
+6. Generating fluent code feels fast even when debugging, reviewing, and re-prompting take longer overall; measure end-to-end task completion time alongside defect rates, rework, and delivery stability.
+
+</details>
 
 ---
 

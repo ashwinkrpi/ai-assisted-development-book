@@ -21,10 +21,10 @@ By the end of this chapter, you will be able to:
 ## 1.1 Why This Book Exists
 
 :::note[Who this book is for]
-Developers who have written some code but are new to using AI tools. You'll need basic Python, git and the command line; no AI background is required. If you haven't used an AI coding tool before, read [Chapter 0 — Before You Begin](/00-before-you-begin/) first. It covers the kinds of tools, setup, privacy, and the prompting basics this chapter's lab relies on.
+Developers who have built multi-file projects and are new to using AI tools deliberately. Chapters 4–6 assume comfort with Python modules, virtual environments, `pytest`, git, and the command line; no AI background is required. If you haven't used an AI coding tool before, read [Chapter 0 — Before You Begin](/00-before-you-begin/) first. It covers the kinds of tools, setup, privacy, and the prompting basics this chapter's lab relies on.
 :::
 
-Earlier tools each sped up one stage of development: a compiler sped up translation to machine code, a debugger sped up fault isolation. AI can take part in the *entire* software development lifecycle (SDLC). The same technology that drafts a function can review a pull request, explain an old codebase, propose an architecture or write a first test suite.
+Earlier tools each sped up one stage of development: a compiler sped up translation to machine code, a debugger sped up fault isolation. AI can take part in the *entire* [software development lifecycle (SDLC)](/glossary/#sdlc). The same technology that drafts a function can review a pull request, explain an old codebase, propose an architecture or write a first test suite.
 
 That range is why AI is easy to misuse. A tool that touches every stage of engineering can also erode the discipline that makes engineering reliable, if it isn't used deliberately.
 
@@ -63,7 +63,7 @@ Each generation reduced mechanical work and shifted engineers' time toward judgm
 
 **AI-assisted software development** is the disciplined practice of using AI systems to improve engineering activities while human engineers keep responsibility for design decisions, validation, deployment and long-term maintenance.
 
-The definition rules out two failure patterns: treating AI output as authoritative without review, and using AI so heavily that no one understands the resulting system. The second is often called "vibe coding": accepting AI-generated code because it seems to work, without reading or understanding it.
+The definition rules out two failure patterns: treating AI output as authoritative without review, and using AI so heavily that no one understands the resulting system. The second is often called "[vibe coding](/glossary/#vibe-coding)": accepting AI-generated code because it seems to work, without reading or understanding it.
 
 In practice, AI assistance shows up in:
 
@@ -243,6 +243,17 @@ The engineers who gain the most aren't the ones who prompt most fluently. They c
 3. Name five stages of the SDLC where AI can add value, and one specific risk to watch for at each stage.
 4. List three strengths and three recurring limitations of current AI systems.
 5. Using the password reset case study, explain why iterative, reviewed development produces more reliable outcomes than one-shot generation — even when the same AI tool is used in both cases.
+
+<details>
+<summary>Reference answers</summary>
+
+1. AI-assisted software development uses AI to accelerate engineering tasks while humans keep responsibility for requirements, design, verification, and maintenance—unlike one-shot generation or vibe coding, which skips decomposition and review.
+2. AI can draft plausible artifacts, but it cannot know unstated business constraints, verify real production behavior, or own the operational and security consequences of shipped software.
+3. Examples: Requirements (risk: AI guesses unstated rules), Design (risk: ignores operational or cost constraints), Implementation (risk: subtle security bugs or hallucinated APIs), Testing (risk: tests that pass without checking edge cases), Documentation (risk: claims that diverge from actual code).
+4. Strengths: explaining unfamiliar code, drafting well-specified boilerplate/CRUD, proposing test scaffolds. Limitations: hallucinating nonexistent APIs, filling vague requirements with guesses, and using the same confident tone when wrong as when right.
+5. Breaking password reset into explicit security requirements, flow design, per-endpoint commits, and edge-case tests exposes gaps early; one-shot generation hides missing expiry, reuse, or account-enumeration checks inside a large, hard-to-review diff.
+
+</details>
 
 ---
 

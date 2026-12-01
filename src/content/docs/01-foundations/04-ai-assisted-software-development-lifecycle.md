@@ -252,7 +252,7 @@ Some checkpoints should never be bypassed, however much AI was involved:
 | Deployment | Release approval per your team's process |
 | Production | Active monitoring and a defined rollback plan |
 
-These gates let a team move fast with AI without eroding quality. To enforce the "tests and review" gate mechanically instead of relying on discipline, use a CI (continuous integration) check, an automated job that runs on every pull request, together with a review rule:
+These gates let a team move fast with AI without eroding quality. To enforce the "tests and review" gate mechanically instead of relying on discipline, use a [CI (continuous integration)](/glossary/#ci) check, an automated job that runs on every pull request, together with a review rule:
 
 ```yaml
 # .github/workflows/quality-gate.yml
@@ -289,7 +289,7 @@ This workflow can't require a review on its own, because a CI job can't approve 
 
 [Agentic tools](/glossary/#agent) read your repository, run commands and edit files themselves (Chapter 0, Section 0.2). They need extra habits, because they can change many files before you've looked at any of them.
 
-**Review the diff, not the chat.** An agent's summary ("I added validation and updated the tests") is a description, not evidence, and it can be incomplete or wrong. What matters is what changed in your files. Before you keep an agent's work, read the diff in your editor's source-control view or with:
+**Review the diff, not the chat.** An agent's summary ("I added validation and updated the tests") is a description, not evidence, and it can be incomplete or wrong. What matters is what changed in your files. Before you keep an agent's work, read the [diff](/glossary/#diff) in your editor's source-control view or with:
 
 ```bash
 git status
@@ -362,6 +362,18 @@ AI is most effective inside a disciplined lifecycle, contributing at every phase
 5. Describe a complete AI-assisted workflow for a new feature, including which quality gate applies at each step.
 6. Why is an agent's description of its changes not enough to review them? What should you look at instead?
 
+<details>
+<summary>Reference answers</summary>
+
+1. Coding is only one slice of delivery; using AI to stress-test requirements, compare designs, draft edge-case tests, check diffs, and summarize incident logs eliminates costly upstream misunderstandings and downstream rework.
+2. Quality gates are non-negotiable verification checkpoints (stakeholder approval, design review, passing tests + peer review, release approval, rollback plan) enforced mechanically in CI and branch rules so speed never compromises reliability.
+3. Boilerplate implementation, initial test scaffolding, and documentation drafts benefit most from AI speed; requirements framing, security-sensitive logic, architecture trade-offs, and final code review require the closest human scrutiny.
+4. Small increments keep diffs short enough to review meaningfully and simplify rollback or `git bisect`; a clean history of single-purpose commits shows each piece was verified before moving on.
+5. Clarify requirements (stakeholder sign-off) → compare architectures (human design review) → implement one unit at a time + write edge-case tests + run CI (`pytest`, `ruff`, security scan) + peer review (branch protection) → deploy with monitoring and rollback plan.
+6. An agent's chat summary can omit side effects, unrequested file edits, or weakened assertions; inspect `git status` and `git diff` directly and run the test suite yourself.
+
+</details>
+
 ---
 
 ## Further Reading
@@ -375,4 +387,4 @@ AI is most effective inside a disciplined lifecycle, contributing at every phase
 
 ## Next Chapter
 
-Chapter 5 builds a professional AI-assisted development environment — editor, version control, testing tools and AI integrations — on a cloud-connected workstation and on a self-hosted Raspberry Pi 5.
+Chapter 5 builds a professional AI-assisted development environment — editor, version control, testing tools and AI integrations — on your workstation and optionally on a self-hosted Raspberry Pi 5.

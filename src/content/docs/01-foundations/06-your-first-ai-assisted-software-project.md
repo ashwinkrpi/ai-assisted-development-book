@@ -368,7 +368,7 @@ The AI also added a rule nobody had asked for: `edit` with neither a title nor a
 
 **Review:**
 
-- **Accepted:** the title rule, but written inline in `create_note` and `edit_note` to match the rest of the file, rather than as a separate helper.
+- **Accepted:** the title rule, written inline in `create_note` and `edit_note` rather than as a separate `_clean_title` helper. For a two-line check used twice in a short class, keeping it inline avoids extra indirection; in a larger service with more validation rules, extracting the helper would be the better choice.
 - **Accepted:** the "Nothing to edit" check. Without it, `notes edit abc` with no options would print "Updated note" and change nothing but the timestamp. The book's planned version had that bug.
 - **Changed:** method names (`create_note` instead of `create`, and so on) and error messages, to match the book's style. These are style choices, not fixes.
 
@@ -490,7 +490,7 @@ All 35 passed on the first run, and the tests were good: each one checked a real
 - **Accepted:** the test for "Nothing to edit". New behavior needs a test.
 - **Changed:** the book keeps a shorter file of 16 tests so the listing stays readable. The AI's longer file also checked that changes reach the disk and that a rejected edit leaves the note unchanged. It's in the transcript. In your own projects, keep the longer one.
 
-Because the service is separate from I/O (Section 6.4), these tests run against a real repository backed by a temporary file, with no mocking required:
+Because the service is separate from I/O (Section 6.4), these tests run against a real repository backed by a temporary file, with no mocking required. pytest's built-in `tmp_path` fixture creates a fresh temporary directory for each test and cleans it up afterward:
 
 ```python
 # tests/test_service.py
@@ -1137,6 +1137,18 @@ This chapter built a small, layered application in a real AI session, one step a
 4. The AI reported two bugs in Step 7. What was done before fixing them, and why?
 5. What's the cost of a README with sample output that nobody actually ran?
 6. Why does separating the service layer from the repository and CLI make testing — and AI-assisted development generally — easier?
+
+<details>
+<summary>Reference answers</summary>
+
+1. Small steps keep each reply and diff short enough to inspect carefully, let tests verify one layer at a time, and yield small commits that can be reviewed or reverted independently.
+2. It started in the prompt, which omitted the non-empty title requirement from the Project Overview; include every business rule in the prompt (or in a repository context file).
+3. If you edit or simplify generated code before committing, the AI will otherwise assume its previous draft is still in the repository and build on the wrong interfaces or signatures.
+4. Both bugs were reproduced manually first and turned into failing tests (`test_list_indents_every_body_line` and `test_storage_path_expands_tilde`) before asking the AI to fix them, proving the bugs were real and preventing regressions.
+5. Readers treat documentation as truth; fabricated IDs, commands, or output mask bugs in the real CLI and silently break user workflows.
+6. Clear layer boundaries let you test business logic directly against a temporary repository without spawning CLI subprocesses, and let you prompt the AI on one small, self-contained file at a time.
+
+</details>
 
 ---
 

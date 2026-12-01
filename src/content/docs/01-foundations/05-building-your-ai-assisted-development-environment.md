@@ -128,7 +128,7 @@ Before enabling AI tools on a real codebase:
 - **Understand what data is shared.** Does your AI tool train on your code, retain it, or send it to a third party? This often differs between consumer and business or API plans.
 - **Keep secrets out of prompts.** Never paste `.env` contents, API keys or credentials into a chat, even to debug a connection; describe the error instead.
 - **Use approved company accounts where required** by your organization's policy, rather than personal accounts for company code.
-- **Review generated dependencies** before installing them. A hallucinated package name is a supply-chain risk if someone has published a malicious package under that name (an attack called "slopsquatting").
+- **Review generated dependencies** before installing them. A hallucinated package name is a supply-chain risk if someone has published a malicious package under that name (an attack called "[slopsquatting](/glossary/#slopsquatting)").
 - **Enable secret scanning** so an accidentally committed key is caught even when habits fail.
 
 On GitHub, you can enable secret scanning from the command line:
@@ -147,7 +147,7 @@ Push protection matches secrets against patterns for known providers, such as cl
 
 A `.gitignore` that excludes the common leak vectors is the first line of defense:
 
-```gitignore
+```text
 # Secrets and environment
 .env
 .env.local
@@ -171,7 +171,7 @@ node_modules/
 
 ## 5.6 A Local AI Stack on Raspberry Pi 5
 
-Not every workflow needs a cloud API call. For local, offline assistance — useful for cost control, privacy-sensitive work, or edge projects — Ollama on a Raspberry Pi 5 is a usable setup for smaller models.
+Not every workflow needs a cloud API call. For local, offline assistance — useful for cost control, privacy-sensitive work, or edge projects — you can run open models locally with Ollama. The same `ollama pull` and `ollama run` commands work on any macOS, Linux, or Windows workstation; a Raspberry Pi 5 is shown here as a concrete, low-power self-hosted example.
 
 ```bash
 # Install Ollama
@@ -251,7 +251,7 @@ Adopt these habits, and automate the ones you can instead of relying on memory:
     pre-commit install
     ```
 
-4. **Document architectural decisions** as you make them. A short `docs/decisions/0001-use-sqlite-for-local-cache.md` per significant choice is enough; the habit matters more than the format.
+4. **Document architectural decisions** as you make them. A short `docs/decisions/0001-use-sqlite-for-local-cache.md` per significant choice — often called an [architecture decision record (ADR)](/glossary/#adr) — is enough; the habit matters more than the format.
 5. **Maintain project context for AI.** A short context file such as `CLAUDE.md` or `AGENTS.md` describing your conventions means every session starts with the right context. Chapter 4, Section 4.5 explains what to put in one.
 6. **Review every generated change** ([Chapter 1, Section 1.8](/01-foundations/01-introduction/#18-the-workflow-used-throughout-this-book), step 7).
 
@@ -301,6 +301,17 @@ A good AI-assisted environment combines development tools — editor, version co
 3. Why should repositories follow a consistent structure, and how does that structure benefit an AI assistant specifically, not just human readers?
 4. List five security practices for AI-assisted development, and the specific risk each one addresses.
 5. How does automating formatting and linting change what a human code reviewer needs to focus on?
+
+<details>
+<summary>Reference answers</summary>
+
+1. Tools only reduce friction; productivity also depends on clear project layout, fast tests, disciplined git habits, security guardrails, and consistent human review.
+2. A configurable editor, Git, an AI assistant (cloud or local), containers, a scriptable terminal, a single-command test runner, an auto-formatter, and static analysis—each cuts context switching or shortens feedback loops.
+3. Predictable directories (`src/`, `tests/`, `.env.example`) let both teammates and AI models locate files and follow conventions accurately instead of guessing paths.
+4. Check provider data-training/retention settings (prevents IP leaks), keep secrets out of prompts and `.gitignore` (blocks credential exposure), use approved company accounts (policy compliance), verify generated package names (prevents slopsquatting), and enable secret scanning/push protection (catches accidental commits).
+5. When formatting, import order, and mechanical lint/security rules run automatically in pre-commit and CI, human reviewers can spend their attention on correctness, requirements, architecture, and subtle security logic.
+
+</details>
 
 ---
 
