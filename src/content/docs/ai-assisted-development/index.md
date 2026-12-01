@@ -3,7 +3,7 @@ title: AI Assisted Development Book — Volume 1
 description: "This book teaches you how to use AI tools to write software while keeping the practices that make software reliable: clear requirements, small steps, automated tests, and human review."
 ---
 
-### *Part 1: Foundations of AI-Assisted Software Development*
+### *Part 1 — Foundations of AI-Assisted Software Development* {#part-1-foundations-of-ai-assisted-software-development}
 
 > **AI is a force multiplier — not a replacement for engineering judgment.**
 
@@ -11,11 +11,11 @@ This book teaches you how to use AI tools to write software while keeping the pr
 
 ## Who this book is for
 
-Developers who have written some code but are new to using AI tools in their work. You don't need any background in AI or machine learning.
+Developers who have built multi-file projects and are new to using AI tools deliberately in their work. You don't need any background in AI or machine learning.
 
-The examples use basic Python, git and the command line. If any of those are new to you, these free resources cover what you need:
+The examples use Python (modules, virtual environments, and `pytest`), git, and the command line. If any of those are new to you, these free resources cover what you need:
 
-- **Python:** [the official Python tutorial](https://docs.python.org/3/tutorial/)
+- **Python:** [the official Python tutorial](https://docs.python.org/3/tutorial/) (including [Virtual Environments and Packages](https://docs.python.org/3/tutorial/venv.html))
 - **Git:** [*Pro Git*, chapters 1–3](https://git-scm.com/book/en/v2)
 - **The command line:** [MDN's command line crash course](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Command_line)
 
@@ -33,7 +33,7 @@ New to AI tools? Start with [Chapter 0 — Before You Begin](/00-before-you-begi
 
 Reference: [Glossary](/glossary/)
 
-Every chapter ends with a hands-on lab and review questions. Volume 2 (Part 2, Prompting and Core Development Tasks) is planned. It starts with prompt engineering and communicating effectively with AI, then applies that to requirements, design, code, debugging and testing.
+Every chapter ends with a hands-on lab and review questions. The series is planned as three volumes: **Volume 2 (Part 2 — Prompting and Core Development Tasks)** covers prompting, context management, requirements, design, code, debugging, and testing; **Volume 3 (Part 3 — Agentic Engineering, Architecture, and Production Systems)** covers tool evaluation, autonomous agents and MCP, retrieval, production and AI-native services, evaluations, and team governance.
 
 ## License
 

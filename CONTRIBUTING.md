@@ -83,10 +83,15 @@ Every change to the book follows these principles:
 # Repository Structure
 
 ``` text
+src/pages/                # Astro landing page (index.astro) and 404.astro
 src/content/docs/         # book source, published by Astro Starlight
-├── index.md              # site landing page
+├── ai-assisted-development/
+│   └── index.md          # Volume 1 overview
+├── 00-before-you-begin.md
+├── glossary.md
 └── 01-foundations/       # Part 1 (Volume 1): chapters 1–6
 src/components/           # Starlight overrides (somaari theme picker, footer)
+src/data/                 # books.json and themes.json
 src/styles/               # somaari theme tokens and fonts
 examples/                 # runnable companion code, one folder per example
 transcripts/              # verbatim AI session transcripts behind worked examples

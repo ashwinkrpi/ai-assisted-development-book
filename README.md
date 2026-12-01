@@ -14,7 +14,7 @@
 [![Chapters](https://img.shields.io/badge/Chapters-0%E2%80%936-blue?style=for-the-badge)](https://book.somaari.in/)
 [![Site](https://img.shields.io/badge/Site-book.somaari.in-success?style=for-the-badge)](https://book.somaari.in/)
 [![Examples](https://img.shields.io/github/actions/workflow/status/ashwinkrpi/ai-assisted-development-book/examples.yml?branch=main&label=Examples&style=for-the-badge)](https://github.com/ashwinkrpi/ai-assisted-development-book/actions/workflows/examples.yml)
-[![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green?style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0%20%2B%20MIT-green?style=for-the-badge)](LICENSE)
 
 </div>
 
@@ -32,7 +32,7 @@ The book is released one **part** at a time, and each part is published as its o
 
 ### Who this book is for
 
-Developers who have written some code but are new to using AI tools in their work. No AI or machine-learning background is needed. The examples use basic Python, git and the command line; if those are new to you, start with [the Python tutorial](https://docs.python.org/3/tutorial/), [*Pro Git*](https://git-scm.com/book/en/v2) (chapters 1–3) and [MDN's command line crash course](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Command_line). New to AI tools? Begin with [Chapter 0 — Before You Begin](https://book.somaari.in/00-before-you-begin/).
+Developers who have written multi-file projects and want to adopt AI coding tools without giving up engineering discipline. No AI or machine-learning background is needed. The examples use Python (modules, virtual environments, `pytest`), git, and the command line; if any of those are new to you, start with [the Python tutorial](https://docs.python.org/3/tutorial/) (including [Virtual Environments and Packages](https://docs.python.org/3/tutorial/venv.html)), [*Pro Git*](https://git-scm.com/book/en/v2) (chapters 1–3), and [MDN's command line crash course](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Command_line). New to AI tools? Begin with [Chapter 0 — Before You Begin](https://book.somaari.in/00-before-you-begin/).
 
 📖 **Read it online:** [book.somaari.in](https://book.somaari.in/)
 
@@ -40,16 +40,15 @@ Developers who have written some code but are new to using AI tools in their wor
 
 ## 📖 Release Plan
 
+The series is planned as **three self-contained volumes**, published one part at a time:
+
 | Volume | Part | Chapters | Status |
 |---|---|---|---|
 | **Volume 1** | **Part 1 — Foundations** | 0–6 | ✅ Released — v1.0.0 (October 2026) |
-| Volume 2 | Part 2 — Prompting and Core Development Tasks | 7–15 | 🔜 Planned (in progress) |
-| Volume 3 | Part 3 — Choosing and Using AI Tools | 16–23 | 🔜 Planned |
-| Volume 4 | Part 4 — Advanced AI Engineering | 24–30 | 🔜 Planned |
-| Volume 5 | Part 5 — Real-World Projects | 31–35 | 🔜 Planned |
-| Volume 6 | Part 6 — Best Practices and the Future | 36 | 🔜 Planned |
+| **Volume 2** | **Part 2 — Prompting and Core Development Tasks** | 7–15 | 🔜 Planned (in progress) |
+| **Volume 3** | **Part 3 — Agentic Engineering, Architecture, and Production Systems** | 16–23 | 🔜 Planned |
 
-Chapter titles for Volumes 2–6 come from the original outline and may change before each volume is written.
+Chapter titles for Volumes 2–3 are working outlines and may evolve as each volume is written and tested.
 
 Each volume stands on its own. You don't need later volumes to get value from earlier ones.
 
@@ -87,14 +86,20 @@ Every chapter ends with a hands-on lab and review questions. A [glossary](https:
 | 14 — AI-Assisted Debugging and Troubleshooting | Diagnosing failures with AI and verifying the fix |
 | 15 — AI-Assisted Testing and Quality Assurance | Generating and reviewing tests, and checking what they cover |
 
-## 🗺️ Later Volumes
+## 🗺️ What's Planned for Volume 3
 
-| Volume | Chapters |
+**Part 3 — Agentic Engineering, Architecture, and Production Systems.** Moves from single-feature workflows to evaluating tools, designing agentic and retrieval systems, building production-grade and AI-native services, and governing AI across a team.
+
+| Chapter | Covers |
 |---|---|
-| 3 — Choosing and Using AI Tools | 16 Choosing a tool by task and trade-offs · 17 Chat assistants · 18 Inline autocomplete and editor chat · 19 Agentic coding tools · 20 Project instructions and rules files · 21 Comparing tools on your own code · 22 Using several tools together · 23 Team, cost and privacy decisions |
-| 4 — Advanced AI Engineering | 24 Agents and autonomous workflows · 25 Model Context Protocol · 26 Retrieval-augmented generation · 27 Context engineering · 28 Memory and knowledge management · 29 Evaluating AI-assisted development · 30 Governance, security and responsible use |
-| 5 — Real-World Projects | 31 Personal task manager · 32 Production REST API · 33 Full-stack web application · 34 AI-native application · 35 Deploying AI-native applications |
-| 6 — Best Practices and the Future | 36 Best practices and the future of AI-assisted software development |
+| 16 — Choosing and Combining AI Tools | Evaluating chat assistants, editor autocomplete, agentic CLIs, and local models on your own codebase; team cost and privacy trade-offs |
+| 17 — Autonomous Agents and Tool Protocols | Agentic loops, sandboxing, permissions, Model Context Protocol (MCP), and failure recovery |
+| 18 — Retrieval, Memory, and Context Engineering | Retrieval-augmented generation (RAG), codebase indexing, persistent project memory, and knowledge management |
+| 19 — Building a Production Web Service | End-to-end backend API with AI assistance: contracts, migrations, authentication, and CI/CD |
+| 20 — Building an AI-Native Application | Integrating LLMs into software you ship: structured outputs, evals, fallbacks, latency, and cost controls |
+| 21 — Evaluating AI Systems and Workflows | Regression benchmarks, automated evals, and measuring delivery stability alongside speed |
+| 22 — Security, Governance, and Team Standards | Supply-chain defense, secret/IP boundaries, review policy, and organizational adoption |
+| 23 — Long-Term Maintainability and the Road Ahead | Controlling AI-driven complexity debt, evolving team habits, and principles that outlast tool churn |
 
 ---
 
@@ -102,11 +107,12 @@ Every chapter ends with a hands-on lab and review questions. A [glossary](https:
 
 ```text
 src/
+├── pages/                # Astro pages: home card grid (index.astro) and 404.astro
 ├── content/docs/         # book source (published by Astro Starlight)
-│   ├── index.md
+│   ├── ai-assisted-development/
+│   │   └── index.md      # Volume 1 overview
 │   ├── 00-before-you-begin.md
 │   ├── glossary.md
-│   ├── 404.md
 │   └── 01-foundations/
 │       ├── 01-introduction.md
 │       ├── 02-why-ai-is-transforming-software-development.md
@@ -116,7 +122,9 @@ src/
 │       └── 06-your-first-ai-assisted-software-project.md
 ├── components/           # Starlight overrides: somaari theme picker, header, footer
 ├── styles/               # somaari theme tokens and fonts for Starlight
-└── data/themes.json      # theme list, seasonal schedule and fonts to preload (from somaari-common)
+└── data/
+    ├── books.json        # book catalog rendered on the home page
+    └── themes.json       # theme list, seasonal schedule and fonts to preload (from somaari-common)
 public/                   # robots.txt, _headers (security headers), favicon.svg
 └── theme/                # committed copy of the somaari themes and fonts (from somaari-common)
 examples/                 # runnable companion code, tested in CI
