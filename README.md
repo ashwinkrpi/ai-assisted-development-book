@@ -10,7 +10,7 @@
 ### *Part 1: Foundations of AI-Assisted Software Development*
 
 [![Volume](https://img.shields.io/badge/Volume-1-6f42c1?style=for-the-badge)](#-release-plan)
-[![Release](https://img.shields.io/badge/Release-v1.0.0-orange?style=for-the-badge)](https://github.com/ashwinkrpi/ai-assisted-development-book/releases/tag/v1.0.0)
+[![Release](https://img.shields.io/badge/Release-v1.2.0-orange?style=for-the-badge)](CHANGELOG.md)
 [![Chapters](https://img.shields.io/badge/Chapters-0%E2%80%936-blue?style=for-the-badge)](https://book.somaari.in/)
 [![Site](https://img.shields.io/badge/Site-book.somaari.in-success?style=for-the-badge)](https://book.somaari.in/)
 [![Examples](https://img.shields.io/github/actions/workflow/status/ashwinkrpi/ai-assisted-development-book/examples.yml?branch=main&label=Examples&style=for-the-badge)](https://github.com/ashwinkrpi/ai-assisted-development-book/actions/workflows/examples.yml)
@@ -28,7 +28,7 @@ This repository contains the **AI Assisted Development Book**, built around a si
 
 > **AI is a force multiplier — not a replacement for engineering judgment.**
 
-The book is released one **part** at a time, and each part is published as its own **volume**. **Volume 1** is **Part 1: Foundations**, which has six chapters, from what AI-assisted development is through building your first complete project. It is publication-ready: every chapter has a hands-on lab, the runnable code is tested in CI, and every output shown comes from a real run.
+The book is released one **part** at a time, and each part is published as its own **volume**. **Volume 1** is **Part 1: Foundations**, which has seven chapters (Chapters 0–6), from setup and what AI-assisted development is through building your first complete project. Every chapter has a hands-on lab, the runnable code is tested in CI, and every output shown comes from a real run.
 
 ### Who this book is for
 
@@ -44,7 +44,7 @@ The series is planned as **three self-contained volumes**, published one part at
 
 | Volume | Part | Chapters | Status |
 |---|---|---|---|
-| **Volume 1** | **Part 1 — Foundations** | 0–6 | ✅ Released — v1.0.0 (October 2026) |
+| **Volume 1** | **Part 1 — Foundations** | 0–6 | ✅ Released — v1.2.0 (December 2026) |
 | **Volume 2** | **Part 2 — Prompting and Core Development Tasks** | 7–15 | 🔜 Planned (in progress) |
 | **Volume 3** | **Part 3 — Agentic Engineering, Architecture, and Production Systems** | 16–23 | 🔜 Planned |
 
@@ -125,7 +125,7 @@ src/
 └── data/
     ├── books.json        # book catalog rendered on the home page
     └── themes.json       # theme list, seasonal schedule and fonts to preload (from somaari-common)
-public/                   # robots.txt, _headers (security headers), favicon.svg
+public/                   # robots.txt, _headers (security headers), favicon.svg, og-banner.jpg
 └── theme/                # committed copy of the somaari themes and fonts (from somaari-common)
 examples/                 # runnable companion code, tested in CI
 ├── ch04-password-reset/
