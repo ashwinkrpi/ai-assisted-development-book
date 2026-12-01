@@ -313,4 +313,4 @@ Large Language Models are probabilistic systems that generate text one token at 
 
 ## Next Chapter
 
-Chapter 4 follows AI through the complete software development lifecycle, from requirements to operations, and shows the quality gates and CI configuration that keep humans in control. It also covers working safely with AI agents.
+Chapter 4 follows AI through the complete software development lifecycle, from requirements to operations, and shows the quality gates and [CI](/glossary/#ci) configuration that keep humans in control. It also covers working safely with AI [agents](/glossary/#agent).

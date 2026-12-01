@@ -59,14 +59,14 @@ This chapter records a real AI session, not code that was tidied up afterwards. 
 The AI was allowed to read and edit files but not to run commands, one of the permission choices from Chapter 4, Section 4.5. So every test run and every commit in this chapter was done by hand. Each step followed the same loop:
 
 1. Send one prompt for one small piece of the project.
-2. Read the diff and the AI's summary, including the caveats at the end.
+2. Read the [diff](/glossary/#diff) and the AI's summary, including the caveats at the end.
 3. Run the tests.
 4. Decide what to accept, change or reject, and commit the reviewed version.
 5. Start the next prompt by telling the AI what you changed, so it doesn't keep working from its own version.
 
 Each step below shows the prompt, a short extract of what came back, and the review decisions. Prompts are quoted word for word, with line breaks added to fit the page, and quotes from replies are exact. The [full transcript](https://github.com/ashwinkrpi/ai-assisted-development-book/blob/main/transcripts/ch06-notes-manager-session.md) has every reply and every file the AI wrote.
 
-Each code listing is the final, reviewed version of the file, the same as in the book's [`examples/ch06-notes-manager`](https://github.com/ashwinkrpi/ai-assisted-development-book/tree/main/examples/ch06-notes-manager) folder. Where a later step changed a file, that step shows the change. The AI's versions were often longer than the listings. Some of that extra code was good. The book keeps the shorter versions so the listings stay readable, and the review notes say what was left out.
+Each code listing is verified against the final, reviewed version in the book's [`examples/ch06-notes-manager`](https://github.com/ashwinkrpi/ai-assisted-development-book/tree/main/examples/ch06-notes-manager) folder (for the longer test files, the chapter shows key excerpts; the complete files live in `examples/`). Where a later step changed a file, that step shows the change. The AI's versions were often longer than the listings. Some of that extra code was good. The book keeps the shorter versions so the listings stay readable, and the review notes say what was left out.
 
 ---
 
@@ -490,17 +490,10 @@ All 35 passed on the first run, and the tests were good: each one checked a real
 - **Accepted:** the test for "Nothing to edit". New behavior needs a test.
 - **Changed:** the book keeps a shorter file of 16 tests so the listing stays readable. The AI's longer file also checked that changes reach the disk and that a rejected edit leaves the note unchanged. It's in the transcript. In your own projects, keep the longer one.
 
-Because the service is separate from I/O (Section 6.4), these tests run against a real repository backed by a temporary file, with no mocking required. pytest's built-in `tmp_path` fixture creates a fresh temporary directory for each test and cleans it up afterward:
+Because the service is separate from I/O (Section 6.4), these tests run against a real repository backed by a temporary file, with no mocking required. pytest's built-in `tmp_path` fixture creates a fresh temporary directory for each test and cleans it up afterward. Here are the key excerpts from `tests/test_service.py` (see [`examples/ch06-notes-manager/tests/test_service.py`](https://github.com/ashwinkrpi/ai-assisted-development-book/blob/main/examples/ch06-notes-manager/tests/test_service.py) for all 16 tests, including `TestGetAndListNotes`, `TestDeleteNote`, and `TestSearchNotes`):
 
 ```python
-# tests/test_service.py
-import pytest
-from pathlib import Path
-from notes_manager.models import Note
-from notes_manager.repository import NoteRepository
-from notes_manager.service import AmbiguousNoteIdError, NoteNotFoundError, NoteService
-
-
+# excerpt: tests/test_service.py
 @pytest.fixture
 def service(tmp_path: Path) -> NoteService:
     repo = NoteRepository(tmp_path / "notes.json")
@@ -517,26 +510,10 @@ class TestCreateNote:
     def test_rejects_empty_title(self, service):
         with pytest.raises(ValueError):
             service.create_note("   ", "Body")
+```
 
-
-class TestGetAndListNotes:
-    def test_get_returns_saved_note(self, service):
-        note = service.create_note("Title", "Body")
-        assert service.get_note(note.id) == note
-
-    def test_get_raises_for_missing_note(self, service):
-        with pytest.raises(NoteNotFoundError):
-            service.get_note("does-not-exist")
-
-    def test_list_is_empty_at_start(self, service):
-        assert service.list_notes() == []
-
-    def test_list_returns_all_notes(self, service):
-        service.create_note("First", "a")
-        service.create_note("Second", "b")
-        assert [n.title for n in service.list_notes()] == ["First", "Second"]
-
-
+```python
+# excerpt: tests/test_service.py
 class TestFindByPrefix:
     def test_finds_unique_prefix(self, service):
         note = service.create_note("Title", "Body")
@@ -574,27 +551,6 @@ class TestEditNote:
         note = service.create_note("Title", "Body")
         with pytest.raises(ValueError, match="Nothing to edit"):
             service.edit_note(note.id)
-
-
-class TestDeleteNote:
-    def test_delete_removes_note(self, service):
-        note = service.create_note("Temp", "body")
-        service.delete_note(note.id)
-        with pytest.raises(NoteNotFoundError):
-            service.get_note(note.id)
-
-
-class TestSearchNotes:
-    def test_search_matches_title(self, service):
-        service.create_note("Groceries", "milk and eggs")
-        service.create_note("Work", "finish the report")
-        results = service.search_notes("grocer")
-        assert len(results) == 1
-        assert results[0].title == "Groceries"
-
-    def test_search_matches_body(self, service):
-        service.create_note("Note A", "mentions raspberry pi")
-        assert len(service.search_notes("raspberry")) == 1
 ```
 
 Run the service tests. The output below was pasted from a real run of this code:
@@ -758,19 +714,12 @@ git add src/notes_manager/cli.py
 git commit -m "Add CLI layer for notes manager"
 ```
 
-`main` returns `0` on success and `1` on an error. The `notes` command that `pyproject.toml` creates passes that number back to your shell as the exit code, which is how scripts and CI tell success from failure.
+`main` returns `0` on success and `1` on an error. The `notes` command that `pyproject.toml` creates passes that number back to your shell as the exit code, which is how scripts and [CI](/glossary/#ci) tell success from failure.
 
-The CLI tests call `main([...])` with a list of arguments, which runs the CLI inside the test process. pytest's `capsys` fixture captures what it prints, and `tmp_path` gives each test its own storage file:
+The CLI tests call `main([...])` with a list of arguments, which runs the CLI inside the test process. pytest's `capsys` fixture captures what it prints, and `tmp_path` gives each test its own storage file. Here are the setup and key error-path tests from `tests/test_cli.py` (see [`examples/ch06-notes-manager/tests/test_cli.py`](https://github.com/ashwinkrpi/ai-assisted-development-book/blob/main/examples/ch06-notes-manager/tests/test_cli.py) for all 8 tests; the last two appear in Step 7):
 
 ```python
-# tests/test_cli.py
-import pytest
-from pathlib import Path
-from notes_manager.cli import main
-from notes_manager.models import Note
-from notes_manager.repository import NoteRepository
-
-
+# excerpt: tests/test_cli.py
 @pytest.fixture
 def storage(tmp_path: Path) -> Path:
     return tmp_path / "notes.json"
@@ -786,20 +735,10 @@ def test_add_then_list(storage, capsys):
     out = capsys.readouterr().out
     assert "Created note" in out
     assert "Groceries" in out
+```
 
-
-def test_list_when_empty(storage, capsys):
-    assert run(storage, "list") == 0
-    assert capsys.readouterr().out == "No notes yet.\n"
-
-
-def test_edit_by_prefix(storage, capsys):
-    run(storage, "add", "Old", "body")
-    note_id = NoteRepository(storage).list_all()[0].id
-    assert run(storage, "edit", note_id[:8], "--title", "New") == 0
-    assert NoteRepository(storage).get(note_id).title == "New"
-
-
+```python
+# excerpt: tests/test_cli.py
 def test_delete_unknown_id_fails(storage, capsys):
     assert run(storage, "delete", "zzz") == 1
     assert "Error: No note found" in capsys.readouterr().err
@@ -812,28 +751,6 @@ def test_delete_ambiguous_prefix_deletes_nothing(storage, capsys):
     assert run(storage, "delete", "abc") == 1
     assert "2 notes start with abc" in capsys.readouterr().err
     assert len(repo.list_all()) == 2
-
-
-def test_search_reports_no_matches(storage, capsys):
-    run(storage, "add", "Groceries", "milk")
-    capsys.readouterr()
-    assert run(storage, "search", "report") == 0
-    assert capsys.readouterr().out == "No matches.\n"
-
-
-def test_list_indents_every_body_line(storage, capsys):
-    run(storage, "add", "Packing", "Passport\nCharger")
-    capsys.readouterr()
-    assert run(storage, "list") == 0
-    assert "\n    Charger\n" in capsys.readouterr().out
-
-
-def test_storage_path_expands_tilde(tmp_path, monkeypatch):
-    monkeypatch.setenv("HOME", str(tmp_path))         # Linux and macOS
-    monkeypatch.setenv("USERPROFILE", str(tmp_path))  # Windows
-    monkeypatch.chdir(tmp_path)
-    assert main(["--storage=~/notes.json", "list"]) == 0
-    assert (tmp_path / "notes.json").exists()
 ```
 
 `test_delete_unknown_id_fails` and `test_delete_ambiguous_prefix_deletes_nothing` check error handling: an unknown ID and an ambiguous prefix must both fail with exit code `1`, and the ambiguous one must not delete anything. The last two tests come from Step 7. Run the whole suite:
@@ -961,6 +878,7 @@ Running `notes --storage=~/x.json add "Test" "body"` showed the second: it creat
 A reproduced bug becomes a failing test before it's fixed. These two tests were written by hand and added to `tests/test_cli.py`:
 
 ```python
+# excerpt: tests/test_cli.py
 def test_list_indents_every_body_line(storage, capsys):
     run(storage, "add", "Packing", "Passport\nCharger")
     capsys.readouterr()
@@ -1162,4 +1080,4 @@ This chapter built a small, layered application in a real AI session, one step a
 
 ## End of Part 1
 
-Part 2 (Volume 2), Prompting and Core Development Tasks, begins with prompt engineering and effective communication with AI systems — building directly on the context and workflow habits established across these first six chapters.
+Part 2 (Volume 2), Prompting and Core Development Tasks, begins with prompt engineering and effective communication with AI systems — building directly on the context and workflow habits established across Chapters 0–6. Part 3 (Volume 3), Agentic Engineering, Architecture, and Production Systems, extends those practices to tool evaluation, autonomous agents, retrieval, and production services.

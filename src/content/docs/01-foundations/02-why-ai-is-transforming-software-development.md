@@ -122,7 +122,7 @@ To get lasting value from AI tools, rather than a short productivity bump follow
 
 ## 2.7 What the Research Says
 
-Claims about AI productivity range from "ten times faster" to "no gain at all." The research so far supports neither extreme, and the results depend heavily on the task and the developer:
+Claims about AI productivity range from "ten times faster" to "no gain at all." What early empirical studies (2023–2025) show supports neither extreme, and the results depend heavily on the task and the developer:
 
 - **Small, well-defined tasks can get much faster.** In a 2023 controlled experiment, developers using GitHub Copilot finished a small JavaScript task (writing an HTTP server) 55.8% faster than developers without it.
 - **Experienced developers on their own large projects can get slower.** In a 2025 randomized study by METR, 16 experienced open-source developers took 19% longer to complete real tasks in their own repositories when they could use AI tools. They expected AI to speed them up by 24%, and afterward still believed it had sped them up by about 20%.

@@ -105,7 +105,7 @@ AI can contribute at every stage of the lifecycle, but the kind of contribution,
 - **Implementation** — generating scaffolding and boilerplate so engineers can focus on the parts that need design decisions.
 - **Testing** — proposing unit, integration and edge-case tests, including cases a developer under deadline pressure might skip.
 - **Documentation** — drafting READMEs, API references and comments that a human then checks for accuracy.
-- **Review** — flagging likely defects, inconsistent naming and maintainability concerns before a human reviewer looks at the diff.
+- **Review** — flagging likely defects, inconsistent naming and maintainability concerns before a human reviewer looks at the [diff](/glossary/#diff).
 - **Operations** — summarizing logs, correlating incidents and suggesting diagnostic paths during an investigation.
 
 What isn't on this list is final sign-off. Ownership never transfers to the AI, at any stage.

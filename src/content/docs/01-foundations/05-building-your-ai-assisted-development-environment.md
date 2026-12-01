@@ -40,7 +40,7 @@ C --> I[Documentation]
 D --> J[CI / Quality Gate]
 ```
 
-Every tool in this diagram should reduce context switching or speed up feedback. If a tool does neither, question why it's in your workflow: tool sprawl has a real cost.
+Every tool in this diagram should reduce context switching or speed up feedback — including your [CI](/glossary/#ci) quality gates. If a tool does neither, question why it's in your workflow: tool sprawl has a real cost.
 
 ---
 
@@ -117,7 +117,7 @@ project/
 └── README.md
 ```
 
-A consistent layout helps both humans and AI understand your repository. When you paste your project structure into a [prompt](/glossary/#prompt), a predictable layout lets the model assume correctly where things live instead of guessing. Note `.env.example` (committed) versus `.env` (gitignored, never committed): the first documents the required configuration without leaking secrets, and AI assistants recognize the pattern when generating code that reads environment variables.
+A consistent layout helps both humans and AI understand your repository. When you paste your project structure into a [prompt](/glossary/#prompt), a predictable layout lets the model assume correctly where things live instead of guessing. Larger multi-service projects add `docker/` and `.env.example` (committed) versus `.env` (gitignored, never committed) so required configuration is documented without leaking secrets; smaller single-package projects, such as the Notes Manager in Chapter 6, keep just `src/`, `tests/`, `pyproject.toml`, and `README.md`.
 
 ---
 
@@ -200,9 +200,9 @@ a fixed number of words surrounding a target word or token that is used to
 provide additional information for understanding and analyzing the text.
 ```
 
-(Real output on a Raspberry Pi 5 with 8 GB of RAM; the first run took about 45 seconds, most of it loading the model.) The answer is fluent, but it describes an older meaning of "context window" from word-embedding research, not the token budget of an [LLM](/glossary/#llm) from Chapter 3. Read even a one-sentence sanity check critically. Small local models make this kind of mistake more often than large cloud models; that's part of the trade-off.
+(Real output on a Raspberry Pi 5 with 8 GB of RAM; the first run took about 45 seconds, most of it loading the model.) The answer is fluent, but it describes an older meaning of "[context window](/glossary/#context-window)" from word-embedding research, not the token budget of an [LLM](/glossary/#llm) from Chapter 3. Read even a one-sentence sanity check critically. Small local models make this kind of mistake more often than large cloud models; that's part of the trade-off.
 
-For editor integration, the [Continue](https://continue.dev) VS Code extension can point at a local Ollama endpoint instead of a cloud API:
+For editor integration, install the [Continue](https://continue.dev) extension in VS Code from the Extensions view and point it at your local Ollama endpoint instead of a cloud API:
 
 ```yaml
 # ~/.continue/config.yaml
@@ -268,7 +268,7 @@ Adopt these habits, and automate the ones you can instead of relying on memory:
 - Installing dozens of unused extensions that slow the editor down without adding capability.
 - Mixing unrelated projects in one workspace, which confuses both you and any AI tool that reads the whole repository.
 - Ignoring editor warnings and linter output because "it still runs."
-- Disabling automated formatting to avoid a diff, leaving inconsistent style that AI tools then copy.
+- Disabling automated formatting to avoid a [diff](/glossary/#diff), leaving inconsistent style that AI tools then copy.
 - Treating AI suggestions as final rather than as drafts, however clean the environment.
 
 ---

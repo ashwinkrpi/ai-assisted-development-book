@@ -9,7 +9,7 @@ description: "AI delivers the greatest value when it is integrated into an engin
 
 By the end of this chapter, you will be able to:
 
-- Map AI capabilities to every phase of the SDLC, with concrete examples at each stage.
+- Map AI capabilities to every phase of the [SDLC](/glossary/#sdlc), with concrete examples at each stage.
 - Build a repeatable AI-assisted engineering workflow you can apply to any feature.
 - Define and enforce quality gates that keep humans in control of every consequential decision.
 - Integrate testing, documentation and review into every iteration.
@@ -146,7 +146,60 @@ class TestPasswordResetToken:
             verify_reset_token("not-a-real-token")
 ```
 
-The implementation these tests cover (random tokens from Python's `secrets` module, a 15-minute expiry, and single use) is in the book's companion code at [`examples/ch04-password-reset/`](https://github.com/ashwinkrpi/ai-assisted-development-book/tree/main/examples/ch04-password-reset). Run the tests before you trust the implementation they cover:
+The implementation these tests verify — cryptographically random tokens via Python's `secrets` module, a 15-minute expiry, and single use — is below (also in [`examples/ch04-password-reset/`](https://github.com/ashwinkrpi/ai-assisted-development-book/tree/main/examples/ch04-password-reset)). An in-memory dictionary keeps the example self-contained; a real service would store hashed tokens in a database:
+
+```python
+# app/auth/password_reset.py
+import secrets
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+
+
+class InvalidTokenError(Exception):
+    """The token was never issued."""
+
+
+class TokenExpiredError(Exception):
+    """The token was issued but its expiry time has passed."""
+
+
+class TokenAlreadyUsedError(Exception):
+    """The token was valid but has already been used once."""
+
+
+@dataclass
+class _ResetToken:
+    user_id: int
+    expires_at: datetime
+    used: bool = False
+
+
+# In-memory store keeps the example self-contained. A real service would
+# store a hash of each token in its database instead.
+_tokens: dict[str, _ResetToken] = {}
+
+
+def generate_reset_token(user_id: int, expiry_minutes: int = 15) -> str:
+    token = secrets.token_urlsafe(32)
+    expires_at = datetime.now(timezone.utc) + timedelta(minutes=expiry_minutes)
+    _tokens[token] = _ResetToken(user_id=user_id, expires_at=expires_at)
+    return token
+
+
+def verify_reset_token(token: str) -> int:
+    """Return the user ID for a valid token and mark the token as used."""
+    record = _tokens.get(token)
+    if record is None:
+        raise InvalidTokenError("Unknown reset token")
+    if record.used:
+        raise TokenAlreadyUsedError("Reset token has already been used")
+    if datetime.now(timezone.utc) >= record.expires_at:
+        raise TokenExpiredError("Reset token has expired")
+    record.used = True
+    return record.user_id
+```
+
+Run the tests before you trust the implementation they cover:
 
 ```bash
 pytest tests/auth/test_password_reset.py -v --no-header
@@ -287,7 +340,7 @@ This workflow can't require a review on its own, because a CI job can't approve 
 
 ## 4.5 Working with AI Agents
 
-[Agentic tools](/glossary/#agent) read your repository, run commands and edit files themselves (Chapter 0, Section 0.2). They need extra habits, because they can change many files before you've looked at any of them.
+Agentic tools read your repository, run commands and edit files themselves (Chapter 0, Section 0.2). They need extra habits, because they can change many files before you've looked at any of them.
 
 **Review the diff, not the chat.** An agent's summary ("I added validation and updated the tests") is a description, not evidence, and it can be incomplete or wrong. What matters is what changed in your files. Before you keep an agent's work, read the [diff](/glossary/#diff) in your editor's source-control view or with:
 
@@ -309,7 +362,17 @@ Names differ between tools (Claude Code calls these *permission modes*). Start w
 
 **Keep tasks small.** Give an agent one task the size of one commit: "add input validation to `create_note` and a test for an empty title," not "build the notes app." Small tasks produce reviewable diffs. Commit after each reviewed task so you can roll back the next one.
 
-**Give the agent a context file.** Agents start each session knowing nothing about your conventions. A short Markdown file in the repository fixes that: build and test commands, coding conventions, and rules such as "never commit directly to `main`." Many tools read one automatically, for example `CLAUDE.md` for Claude Code, `.github/copilot-instructions.md` for GitHub Copilot, and `AGENTS.md`, a shared format that many tools support. Like a [system prompt](/glossary/#system-prompt), it shapes every response without you repeating it. Keep it short, accurate and up to date.
+**Give the agent a context file.** Agents start each session knowing nothing about your conventions. A short Markdown file in the repository fixes that: build and test commands, coding conventions, and rules such as "never commit directly to `main`." Many tools read one automatically, for example `CLAUDE.md` for Claude Code, `.github/copilot-instructions.md` for GitHub Copilot, and `AGENTS.md`, a shared format that many tools support. Like a [system prompt](/glossary/#system-prompt), it shapes every response without you repeating it. Keep it short, accurate and up to date:
+
+```markdown
+# AGENTS.md
+- Run tests: `python3 -m pytest -v`
+- Lint and format: `ruff check . && ruff format --check .`
+- Keep changes limited to the files requested; explain assumptions before editing.
+- Never commit secrets, disable failing tests, or push directly to `main`.
+```
+
+*Illustrative: adapt the commands and rules to your repository. This file isn't run by the book's CI.*
 
 **Run the tests yourself.** Agents often report that tests pass. Run them yourself before committing, to confirm the right tests ran on the final code.
 

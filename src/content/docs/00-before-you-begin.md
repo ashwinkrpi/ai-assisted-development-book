@@ -47,7 +47,7 @@ Most AI coding tools are built on a [large language model (LLM)](/glossary/#llm)
 |---|---|---|---|
 | Chat assistant | Only what you paste in | You | Read every answer; it can't see the rest of your project, so it may guess |
 | Inline autocomplete | The file you're editing and some nearby context | You, by accepting suggestions | Read each suggestion before accepting it, as if you'd typed it yourself |
-| Agentic tool | Your repository, plus command output | The agent, usually after asking you | Review every change as a diff before you keep it (Chapter 4, Section 4.5) |
+| Agentic tool | Your repository, plus command output | The agent, usually after asking you | Review every change as a [diff](/glossary/#diff) before you keep it (Chapter 4, Section 4.5) |
 
 None of these kinds is "the best." Many developers use all three: chat to think through a problem, autocomplete while typing, and an agent for a well-defined task. This book's workflow applies to all of them. The more a tool can do on its own, the more carefully you need to review what it did.
 
