@@ -13,8 +13,17 @@ const { head, entry } = Astro.locals.starlightRoute;
 const pageTitle = `${entry.data.title} · Somaari Book`;
 const description = entry.data.description;
 
+const ogImage = 'https://book.somaari.in/og-banner.jpg';
 const seoTitle = (tag) => tag.tag === 'title' || (tag.tag === 'meta' && tag.attrs?.property === 'og:title');
-const tags = head.map((tag) => (seoTitle(tag) ? { ...tag, ...(tag.tag === 'title' ? { content: pageTitle } : { attrs: { ...tag.attrs, content: pageTitle } }) } : tag));
+const tags = head.map((tag) => {
+	if (seoTitle(tag)) {
+		return { ...tag, ...(tag.tag === 'title' ? { content: pageTitle } : { attrs: { ...tag.attrs, content: pageTitle } }) };
+	}
+	if (tag.tag === 'meta' && tag.attrs?.name === 'twitter:card') {
+		return { ...tag, attrs: { ...tag.attrs, content: 'summary_large_image' } };
+	}
+	return tag;
+});
 // JSON-LD (schema.org) for the home page only: the Book, its author and its publisher. The text is
 // data (not a script the browser runs), and "<" is escaped so no value can end the script early.
 const isHome = Astro.url.pathname === '/ai-assisted-development/';
@@ -39,9 +48,17 @@ const bookJsonLd = JSON.stringify(
 ).replace(/</g, '\\u003c');
 const hasTwitterTitle = tags.some((tag) => tag.attrs?.name === 'twitter:title');
 const hasTwitterDescription = tags.some((tag) => tag.attrs?.name === 'twitter:description');
+const hasTwitterCard = tags.some((tag) => tag.attrs?.name === 'twitter:card');
+const hasOgImage = tags.some((tag) => tag.attrs?.property === 'og:image');
+const hasOgImageAlt = tags.some((tag) => tag.attrs?.property === 'og:image:alt');
+const hasTwitterImage = tags.some((tag) => tag.attrs?.name === 'twitter:image');
 const extra = [
+	...(hasTwitterCard ? [] : [{ tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } }]),
 	...(hasTwitterTitle ? [] : [{ tag: 'meta', attrs: { name: 'twitter:title', content: pageTitle } }]),
 	...(hasTwitterDescription || !description ? [] : [{ tag: 'meta', attrs: { name: 'twitter:description', content: description } }]),
+	...(hasOgImage ? [] : [{ tag: 'meta', attrs: { property: 'og:image', content: ogImage } }]),
+	...(hasOgImageAlt ? [] : [{ tag: 'meta', attrs: { property: 'og:image:alt', content: 'AI Assisted Development Book — Volume 1' } }]),
+	...(hasTwitterImage ? [] : [{ tag: 'meta', attrs: { name: 'twitter:image', content: ogImage } }]),
 ];
 ---
 

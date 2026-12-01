@@ -177,3 +177,30 @@ starlight-theme-select select,
 		scroll-behavior: auto !important;
 	}
 }
+
+/* Print / PDF: hide site chrome and keep prose, code blocks and diagrams readable on white paper. */
+@media print {
+	header.header,
+	nav.sidebar,
+	aside.right-sidebar-container,
+	.crumbs,
+	.pagination-links,
+	.site-footer,
+	starlight-menu-button {
+		display: none !important;
+	}
+	main {
+		max-width: 100% !important;
+		padding: 0 !important;
+	}
+	pre,
+	code,
+	blockquote,
+	table,
+	details {
+		break-inside: avoid;
+	}
+	details[open] > *:not(summary) {
+		display: block;
+	}
+}
